@@ -1,4 +1,3 @@
-
 import { useState, type ReactNode } from 'react';
 import Sidebar from '../components/dashboard/Sidebar';
 import Navbar from '../components/dashboard/Navbar';
@@ -15,10 +14,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
     return (
         <div className="min-h-screen bg-slate-100 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
-            <Sidebar
-                isOpen={isSidebarOpen}
-                onClose={closeSidebar}
-            />
+            <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
 
             <div className="min-h-screen lg:pl-64">
                 <Navbar onMenuClick={openSidebar} />

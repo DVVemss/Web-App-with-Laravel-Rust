@@ -33,7 +33,8 @@ function MenuIcon({ name }: { name: string }) {
         grid: 'M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z',
         users: 'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M20 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
         chart: 'M3 3v18h18 M18 17V9 M13 17V5 M8 17v-3',
-        settings: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.5 2.6-.08-.03a1.65 1.65 0 0 0-1.75.33l-.06.06h-3l-.02-.08a1.65 1.65 0 0 0-1.32-1.32l-.08-.02-1.5-2.6.06-.06A1.65 1.65 0 0 0 10.9 14l-.08-.02v-3l.08-.02a1.65 1.65 0 0 0 1.32-1.32l.02-.08h3l.06.06a1.65 1.65 0 0 0 1.75.33l.08-.03 1.5 2.6-.06.06A1.65 1.65 0 0 0 19.4 15z',
+        settings:
+            'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.5 2.6-.08-.03a1.65 1.65 0 0 0-1.75.33l-.06.06h-3l-.02-.08a1.65 1.65 0 0 0-1.32-1.32l-.08-.02-1.5-2.6.06-.06A1.65 1.65 0 0 0 10.9 14l-.08-.02v-3l.08-.02a1.65 1.65 0 0 0 1.32-1.32l.02-.08h3l.06.06a1.65 1.65 0 0 0 1.75.33l.08-.03 1.5 2.6-.06.06A1.65 1.65 0 0 0 19.4 15z',
     };
 
     return (
@@ -114,23 +115,22 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                     </p>
 
                     {navigation.map((item) => {
-                        const active =
-                            url === item.href || url.startsWith(`${item.href}/`);
+                        const active = url === item.href || url.startsWith(`${item.href}/`);
 
                         return (
-                        <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={onClose}
-                            className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
-                                active
-                                    ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-400'
-                                    : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
-                            }`}
-                        >
-                            <MenuIcon name={item.icon} />
-                            {item.label}
-                        </Link>
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={onClose}
+                                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                                    active
+                                        ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-400'
+                                        : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
+                                }`}
+                            >
+                                <MenuIcon name={item.icon} />
+                                {item.label}
+                            </Link>
                         );
                     })}
                 </nav>
@@ -143,12 +143,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                         </div>
 
                         <div className="min-w-0">
-                            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                                Administrator
-                            </p>
-                            <p className="truncate text-xs text-slate-500 dark:text-slate-400">
-                                admin@example.com
-                            </p>
+                            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Administrator</p>
+                            <p className="truncate text-xs text-slate-500 dark:text-slate-400">admin@example.com</p>
                         </div>
                     </div>
                 </div>

@@ -1,3 +1,3 @@
-pub mod welcome;
 pub mod dashboard;
 pub mod users;
+pub mod welcome;

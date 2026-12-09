@@ -1,16 +1,5 @@
-
 import { useMemo, useState } from 'react';
-import {
-    Users as UsersIcon,
-    UserCheck,
-    UserX,
-    Search,
-    ChevronLeft,
-    ChevronRight,
-    Plus,
-    X,
-    Pencil,
-} from 'lucide-react';
+import { Users as UsersIcon, UserCheck, UserX, Search, ChevronLeft, ChevronRight, Plus, X, Pencil } from 'lucide-react';
 
 import DashboardLayout from '../layouts/DashboardLayout';
 
@@ -28,16 +17,96 @@ interface User {
 }
 
 const initialUsers: User[] = [
-    { id: 1, name: 'John Doe', email: 'john@example.com', role: 'Administrator', status: 'Active', joinedAt: 'Dec 01, 2026', initials: 'JD' },
-    { id: 2, name: 'Jane Smith', email: 'jane@example.com', role: 'Editor', status: 'Active', joinedAt: 'Dec 02, 2026', initials: 'JS' },
-    { id: 3, name: 'Michael Brown', email: 'michael@example.com', role: 'User', status: 'Inactive', joinedAt: 'Dec 03, 2026', initials: 'MB' },
-    { id: 4, name: 'Sarah Wilson', email: 'sarah@example.com', role: 'Editor', status: 'Active', joinedAt: 'Dec 04, 2026', initials: 'SW' },
-    { id: 5, name: 'David Lee', email: 'david@example.com', role: 'User', status: 'Active', joinedAt: 'Dec 05, 2026', initials: 'DL' },
-    { id: 6, name: 'Emily Davis', email: 'emily@example.com', role: 'User', status: 'Inactive', joinedAt: 'Dec 06, 2026', initials: 'ED' },
-    { id: 7, name: 'Robert Taylor', email: 'robert@example.com', role: 'Administrator', status: 'Active', joinedAt: 'Dec 07, 2026', initials: 'RT' },
-    { id: 8, name: 'Olivia Martin', email: 'olivia@example.com', role: 'Editor', status: 'Active', joinedAt: 'Dec 08, 2026', initials: 'OM' },
-    { id: 9, name: 'James Anderson', email: 'james@example.com', role: 'User', status: 'Inactive', joinedAt: 'Dec 08, 2026', initials: 'JA' },
-    { id: 10, name: 'Sophia Thomas', email: 'sophia@example.com', role: 'User', status: 'Active', joinedAt: 'Dec 09, 2026', initials: 'ST' },
+    {
+        id: 1,
+        name: 'John Doe',
+        email: 'john@example.com',
+        role: 'Administrator',
+        status: 'Active',
+        joinedAt: 'Dec 01, 2026',
+        initials: 'JD',
+    },
+    {
+        id: 2,
+        name: 'Jane Smith',
+        email: 'jane@example.com',
+        role: 'Editor',
+        status: 'Active',
+        joinedAt: 'Dec 02, 2026',
+        initials: 'JS',
+    },
+    {
+        id: 3,
+        name: 'Michael Brown',
+        email: 'michael@example.com',
+        role: 'User',
+        status: 'Inactive',
+        joinedAt: 'Dec 03, 2026',
+        initials: 'MB',
+    },
+    {
+        id: 4,
+        name: 'Sarah Wilson',
+        email: 'sarah@example.com',
+        role: 'Editor',
+        status: 'Active',
+        joinedAt: 'Dec 04, 2026',
+        initials: 'SW',
+    },
+    {
+        id: 5,
+        name: 'David Lee',
+        email: 'david@example.com',
+        role: 'User',
+        status: 'Active',
+        joinedAt: 'Dec 05, 2026',
+        initials: 'DL',
+    },
+    {
+        id: 6,
+        name: 'Emily Davis',
+        email: 'emily@example.com',
+        role: 'User',
+        status: 'Inactive',
+        joinedAt: 'Dec 06, 2026',
+        initials: 'ED',
+    },
+    {
+        id: 7,
+        name: 'Robert Taylor',
+        email: 'robert@example.com',
+        role: 'Administrator',
+        status: 'Active',
+        joinedAt: 'Dec 07, 2026',
+        initials: 'RT',
+    },
+    {
+        id: 8,
+        name: 'Olivia Martin',
+        email: 'olivia@example.com',
+        role: 'Editor',
+        status: 'Active',
+        joinedAt: 'Dec 08, 2026',
+        initials: 'OM',
+    },
+    {
+        id: 9,
+        name: 'James Anderson',
+        email: 'james@example.com',
+        role: 'User',
+        status: 'Inactive',
+        joinedAt: 'Dec 08, 2026',
+        initials: 'JA',
+    },
+    {
+        id: 10,
+        name: 'Sophia Thomas',
+        email: 'sophia@example.com',
+        role: 'User',
+        status: 'Active',
+        joinedAt: 'Dec 09, 2026',
+        initials: 'ST',
+    },
 ];
 
 const avatarColors = [
@@ -67,7 +136,6 @@ export default function Users() {
     const [statusFilter, setStatusFilter] = useState('All');
     const [currentPage, setCurrentPage] = useState(1);
 
- 
     const handleAddUser = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
@@ -80,9 +148,7 @@ export default function Users() {
         }
 
         const emailExists = users.some(
-            (user) =>
-                user.email.toLowerCase() === normalizedEmail &&
-                user.id !== editingUser?.id,
+            (user) => user.email.toLowerCase() === normalizedEmail && user.id !== editingUser?.id,
         );
 
         if (emailExists) {
@@ -102,13 +168,13 @@ export default function Users() {
                 previous.map((user) =>
                     user.id === editingUser.id
                         ? {
-                            ...user,
-                            name,
-                            email: normalizedEmail,
-                            role: newUser.role,
-                            status: newUser.status,
-                            initials,
-                        }
+                              ...user,
+                              name,
+                              email: normalizedEmail,
+                              role: newUser.role,
+                              status: newUser.status,
+                              initials,
+                          }
                         : user,
                 ),
             );
@@ -147,7 +213,6 @@ export default function Users() {
         setIsAddModalOpen(false);
     };
 
-
     const itemsPerPage = 5;
 
     const filteredUsers = useMemo(() => {
@@ -156,35 +221,23 @@ export default function Users() {
                 user.name.toLowerCase().includes(search.toLowerCase()) ||
                 user.email.toLowerCase().includes(search.toLowerCase());
 
-            const matchesRole =
-                roleFilter === 'All' || user.role === roleFilter;
+            const matchesRole = roleFilter === 'All' || user.role === roleFilter;
 
-            const matchesStatus =
-                statusFilter === 'All' || user.status === statusFilter;
+            const matchesStatus = statusFilter === 'All' || user.status === statusFilter;
 
             return matchesSearch && matchesRole && matchesStatus;
         });
     }, [users, search, roleFilter, statusFilter]);
 
-    const totalPages = Math.max(
-        1,
-        Math.ceil(filteredUsers.length / itemsPerPage),
-    );
+    const totalPages = Math.max(1, Math.ceil(filteredUsers.length / itemsPerPage));
 
     const safePage = Math.min(currentPage, totalPages);
 
-    const paginatedUsers = filteredUsers.slice(
-        (safePage - 1) * itemsPerPage,
-        safePage * itemsPerPage,
-    );
+    const paginatedUsers = filteredUsers.slice((safePage - 1) * itemsPerPage, safePage * itemsPerPage);
 
-    const activeUsers = users.filter(
-        (user) => user.status === 'Active',
-    ).length;
+    const activeUsers = users.filter((user) => user.status === 'Active').length;
 
-    const inactiveUsers = users.filter(
-        (user) => user.status === 'Inactive',
-    ).length;
+    const inactiveUsers = users.filter((user) => user.status === 'Inactive').length;
 
     const stats = [
         {
@@ -233,7 +286,6 @@ export default function Users() {
                                 email: '',
                                 role: 'User',
                                 status: 'Active',
-                                
                             });
                             setFormError('');
                             setIsAddModalOpen(true);
@@ -265,7 +317,9 @@ export default function Users() {
                                         </p>
                                     </div>
 
-                                    <div className={`flex size-12 items-center justify-center rounded-xl ${stat.bg} ${stat.color}`}>
+                                    <div
+                                        className={`flex size-12 items-center justify-center rounded-xl ${stat.bg} ${stat.color}`}
+                                    >
                                         <Icon size={23} />
                                     </div>
                                 </div>
@@ -280,9 +334,7 @@ export default function Users() {
                     <div className="border-b border-slate-200 p-5 dark:border-slate-800">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <h2 className="font-semibold text-slate-900 dark:text-white">
-                                    All Users
-                                </h2>
+                                <h2 className="font-semibold text-slate-900 dark:text-white">All Users</h2>
                                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                                     A list of all registered users.
                                 </p>
@@ -296,10 +348,7 @@ export default function Users() {
                         {/* Search and Filters */}
                         <div className="mt-5 flex flex-col gap-3 md:flex-row">
                             <div className="relative min-w-0 flex-1">
-                                <Search
-                                    size={18}
-                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                                />
+                                <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                                 <input
                                     type="search"
                                     value={search}
@@ -366,7 +415,9 @@ export default function Users() {
                                         >
                                             <td className="whitespace-nowrap px-5 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className={`flex size-10 items-center justify-center rounded-full text-xs font-bold ${avatarColors[(user.id - 1) % avatarColors.length]}`}>
+                                                    <div
+                                                        className={`flex size-10 items-center justify-center rounded-full text-xs font-bold ${avatarColors[(user.id - 1) % avatarColors.length]}`}
+                                                    >
                                                         {user.initials}
                                                     </div>
 
@@ -382,9 +433,7 @@ export default function Users() {
                                             </td>
 
                                             <td className="whitespace-nowrap px-5 py-4">
-                                                <span className="text-slate-600 dark:text-slate-300">
-                                                    {user.role}
-                                                </span>
+                                                <span className="text-slate-600 dark:text-slate-300">{user.role}</span>
                                             </td>
 
                                             <td className="whitespace-nowrap px-5 py-4 text-slate-600 dark:text-slate-400">
@@ -392,16 +441,18 @@ export default function Users() {
                                             </td>
 
                                             <td className="whitespace-nowrap px-5 py-4">
-                                                <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${
-                                                    user.status === 'Active'
-                                                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
-                                                        : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
-                                                }`}>
-                                                    <span className={`mr-1.5 size-1.5 rounded-full ${
+                                                <span
+                                                    className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${
                                                         user.status === 'Active'
-                                                            ? 'bg-emerald-500'
-                                                            : 'bg-slate-400'
-                                                    }`} />
+                                                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                                                            : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
+                                                    }`}
+                                                >
+                                                    <span
+                                                        className={`mr-1.5 size-1.5 rounded-full ${
+                                                            user.status === 'Active' ? 'bg-emerald-500' : 'bg-slate-400'
+                                                        }`}
+                                                    />
                                                     {user.status}
                                                 </span>
                                             </td>
@@ -446,19 +497,17 @@ export default function Users() {
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                             Showing{' '}
                             <span className="font-semibold text-slate-700 dark:text-slate-200">
-                                {filteredUsers.length === 0
-                                    ? 0
-                                    : (safePage - 1) * itemsPerPage + 1}
-                            </span>
-                            {' '}to{' '}
+                                {filteredUsers.length === 0 ? 0 : (safePage - 1) * itemsPerPage + 1}
+                            </span>{' '}
+                            to{' '}
                             <span className="font-semibold text-slate-700 dark:text-slate-200">
                                 {Math.min(safePage * itemsPerPage, filteredUsers.length)}
-                            </span>
-                            {' '}of{' '}
+                            </span>{' '}
+                            of{' '}
                             <span className="font-semibold text-slate-700 dark:text-slate-200">
                                 {filteredUsers.length}
-                            </span>
-                            {' '}results
+                            </span>{' '}
+                            results
                         </p>
 
                         <div className="flex items-center gap-2">
@@ -490,164 +539,30 @@ export default function Users() {
                 </section>
             </div>
 
-        {/* Add User Modal */}
-        {isAddModalOpen && (
-            <div
-                className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
-                onClick={() => setIsAddModalOpen(false)}
-            >
+            {/* Add User Modal */}
+            {isAddModalOpen && (
                 <div
-                    role="dialog"
-                    aria-modal="true"
-                    aria-labelledby="add-user-title"
-                    className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
-                    onClick={(event) => event.stopPropagation()}
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+                    onClick={() => setIsAddModalOpen(false)}
                 >
-                    {/* Modal Header */}
-                    <div className="flex items-center justify-between border-b border-slate-200 p-5 dark:border-slate-800">
-                        <div>
-                            <h2
-                                id="add-user-title"
-                                className="text-lg font-bold text-slate-900 dark:text-white"
-                            >
-                                {editingUser ? 'Edit User' : 'Add New User'}
-                            </h2>
-                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                                Create a new user account.
-                            </p>
-                        </div>
-
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setIsAddModalOpen(false);
-                                setEditingUser(null);
-                                setFormError('');
-                                setNewUser({
-                                    name: '',
-                                    email: '',
-                                    role: 'User',
-                                    status: 'Active',
-                                });
-                            }}
-                            aria-label="Close modal"
-                            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
-                        >
-                            <X size={20} />
-                        </button>
-                    </div>
-
-                    {/* Modal Form */}
-                    <form onSubmit={handleAddUser} className="space-y-5 p-5">
-                        <div>
-                            <label
-                                htmlFor="user-name"
-                                className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
-                            >
-                                Full Name
-                            </label>
-
-                            <input
-                                id="user-name"
-                                type="text"
-                                required
-                                value={newUser.name}
-                                onChange={(event) => {
-                                    setNewUser({
-                                        ...newUser,
-                                        name: event.target.value,
-                                    });
-                                    setFormError('');
-                                }}
-                                placeholder="Enter full name"
-                                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                            />
-                        </div>
-
-                        <div>
-                            <label
-                                htmlFor="user-email"
-                                className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
-                            >
-                                Email Address
-                            </label>
-
-                            <input
-                                id="user-email"
-                                type="email"
-                                required
-                                value={newUser.email}
-                                onChange={(event) => {
-                                    setNewUser({
-                                        ...newUser,
-                                        email: event.target.value,
-                                    });
-                                    setFormError('');
-                                }}
-                                placeholder="name@example.com"
-                                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                            />
-                        </div>
-
-                        <div className="grid gap-4 sm:grid-cols-2">
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="add-user-title"
+                        className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        {/* Modal Header */}
+                        <div className="flex items-center justify-between border-b border-slate-200 p-5 dark:border-slate-800">
                             <div>
-                                <label
-                                    htmlFor="user-role"
-                                    className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
-                                >
-                                    Role
-                                </label>
-
-                                <select
-                                    id="user-role"
-                                    value={newUser.role}
-                                    onChange={(event) =>
-                                        setNewUser({
-                                            ...newUser,
-                                            role: event.target.value as UserRole,
-                                        })
-                                    }
-                                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                                >
-                                    <option value="Administrator">Administrator</option>
-                                    <option value="Editor">Editor</option>
-                                    <option value="User">User</option>
-                                </select>
+                                <h2 id="add-user-title" className="text-lg font-bold text-slate-900 dark:text-white">
+                                    {editingUser ? 'Edit User' : 'Add New User'}
+                                </h2>
+                                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                                    Create a new user account.
+                                </p>
                             </div>
 
-                            <div>
-                                <label
-                                    htmlFor="user-status"
-                                    className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
-                                >
-                                    Status
-                                </label>
-
-                                <select
-                                    id="user-status"
-                                    value={newUser.status}
-                                    onChange={(event) =>
-                                        setNewUser({
-                                            ...newUser,
-                                            status: event.target.value as UserStatus,
-                                        })
-                                    }
-                                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                                >
-                                    <option value="Active">Active</option>
-                                    <option value="Inactive">Inactive</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        {formError && (
-                            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
-                                {formError}
-                            </p>
-                        )}
-
-                        {/* Modal Actions */}
-                        <div className="flex justify-end gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
                             <button
                                 type="button"
                                 onClick={() => {
@@ -661,23 +576,154 @@ export default function Users() {
                                         status: 'Active',
                                     });
                                 }}
-                                className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                                aria-label="Close modal"
+                                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                             >
-                                Cancel
-                            </button>
-
-                            <button
-                                type="submit"
-                                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-                            >
-                                <Plus size={16} />
-                                {editingUser ? 'Save Changes' : 'Create User'}
+                                <X size={20} />
                             </button>
                         </div>
-                    </form>
+
+                        {/* Modal Form */}
+                        <form onSubmit={handleAddUser} className="space-y-5 p-5">
+                            <div>
+                                <label
+                                    htmlFor="user-name"
+                                    className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                                >
+                                    Full Name
+                                </label>
+
+                                <input
+                                    id="user-name"
+                                    type="text"
+                                    required
+                                    value={newUser.name}
+                                    onChange={(event) => {
+                                        setNewUser({
+                                            ...newUser,
+                                            name: event.target.value,
+                                        });
+                                        setFormError('');
+                                    }}
+                                    placeholder="Enter full name"
+                                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                />
+                            </div>
+
+                            <div>
+                                <label
+                                    htmlFor="user-email"
+                                    className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                                >
+                                    Email Address
+                                </label>
+
+                                <input
+                                    id="user-email"
+                                    type="email"
+                                    required
+                                    value={newUser.email}
+                                    onChange={(event) => {
+                                        setNewUser({
+                                            ...newUser,
+                                            email: event.target.value,
+                                        });
+                                        setFormError('');
+                                    }}
+                                    placeholder="name@example.com"
+                                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                />
+                            </div>
+
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <div>
+                                    <label
+                                        htmlFor="user-role"
+                                        className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                                    >
+                                        Role
+                                    </label>
+
+                                    <select
+                                        id="user-role"
+                                        value={newUser.role}
+                                        onChange={(event) =>
+                                            setNewUser({
+                                                ...newUser,
+                                                role: event.target.value as UserRole,
+                                            })
+                                        }
+                                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                    >
+                                        <option value="Administrator">Administrator</option>
+                                        <option value="Editor">Editor</option>
+                                        <option value="User">User</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label
+                                        htmlFor="user-status"
+                                        className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                                    >
+                                        Status
+                                    </label>
+
+                                    <select
+                                        id="user-status"
+                                        value={newUser.status}
+                                        onChange={(event) =>
+                                            setNewUser({
+                                                ...newUser,
+                                                status: event.target.value as UserStatus,
+                                            })
+                                        }
+                                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                    >
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            {formError && (
+                                <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
+                                    {formError}
+                                </p>
+                            )}
+
+                            {/* Modal Actions */}
+                            <div className="flex justify-end gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setIsAddModalOpen(false);
+                                        setEditingUser(null);
+                                        setFormError('');
+                                        setNewUser({
+                                            name: '',
+                                            email: '',
+                                            role: 'User',
+                                            status: 'Active',
+                                        });
+                                    }}
+                                    className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                                >
+                                    Cancel
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                                >
+                                    <Plus size={16} />
+                                    {editingUser ? 'Save Changes' : 'Create User'}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-            </div>
-        )}
+            )}
         </DashboardLayout>
     );
 }

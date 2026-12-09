@@ -12,19 +12,10 @@ import {
     Settings,
     Clock3,
     CheckCircle2,
-    AlertCircle,
     XCircle,
 } from 'lucide-react';
 import { useState } from 'react';
-import {
-    Bar,
-    BarChart,
-    CartesianGrid,
-    ResponsiveContainer,
-    Tooltip,
-    XAxis,
-    YAxis,
-} from 'recharts';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 import DashboardLayout from '../layouts/DashboardLayout';
 import { useTheme } from '../contexts/ThemeContext';
@@ -133,10 +124,7 @@ const overview = [
 
 type RevenuePeriod = '7d' | '30d' | '12m';
 
-const revenueData: Record<
-    RevenuePeriod,
-    { label: string; revenue: number }[]
-> = {
+const revenueData: Record<RevenuePeriod, { label: string; revenue: number }[]> = {
     '7d': [
         { label: 'Dec 03', revenue: 1200 },
         { label: 'Dec 04', revenue: 1800 },
@@ -204,8 +192,7 @@ export default function Dashboard() {
             <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 {stats.map((stat) => {
                     const Icon = stat.icon;
-                    const TrendIcon =
-                        stat.trend === 'up' ? TrendingUp : TrendingDown;
+                    const TrendIcon = stat.trend === 'up' ? TrendingUp : TrendingDown;
 
                     const isPositive = stat.trend === 'up';
 
@@ -215,18 +202,12 @@ export default function Dashboard() {
                             className="group rounded-xl border border-slate-300 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
                         >
                             <div className="flex items-center justify-between">
-                                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                                    {stat.title}
-                                </p>
+                                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{stat.title}</p>
 
                                 <div
                                     className={`flex size-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${stat.iconBg}`}
                                 >
-                                    <Icon
-                                        size={21}
-                                        strokeWidth={2}
-                                        className={stat.iconColor}
-                                    />
+                                    <Icon size={21} strokeWidth={2} className={stat.iconColor} />
                                 </div>
                             </div>
 
@@ -253,9 +234,7 @@ export default function Dashboard() {
                                     {stat.change}
                                 </span>
 
-                                <span className="text-slate-400 dark:text-slate-500">
-                                    {stat.description}
-                                </span>
+                                <span className="text-slate-400 dark:text-slate-500">{stat.description}</span>
                             </div>
                         </div>
                     );
@@ -268,116 +247,101 @@ export default function Dashboard() {
                 <div className="rounded-xl border border-slate-300 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900 xl:col-span-2">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h3 className="font-semibold text-slate-900 dark:text-white">
-                                Revenue Overview
-                            </h3>
+                            <h3 className="font-semibold text-slate-900 dark:text-white">Revenue Overview</h3>
                             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                                 {period === '7d'
                                     ? 'Revenue over the last 7 days'
                                     : period === '30d'
-                                    ? 'Revenue over the last 30 days'
-                                    : 'Revenue over the last 12 months'}
+                                      ? 'Revenue over the last 30 days'
+                                      : 'Revenue over the last 12 months'}
                             </p>
                         </div>
 
                         <select
                             value={period}
-                            onChange={(event) =>
-                                setPeriod(event.target.value as RevenuePeriod)
-                            }
+                            onChange={(event) => setPeriod(event.target.value as RevenuePeriod)}
                             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                         >
                             <option value="7d">Last 7 days</option>
                             <option value="30d">Last 30 days</option>
                             <option value="12m">Last 12 months</option>
                         </select>
-                </div>
-                <div className="mt-8 h-64 w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                        <BarChart
-                            data={revenueData[period]}
-                            margin={{
-                                top: 10,
-                                right: 10,
-                                left: -15,
-                                bottom: 0,
-                            }}
-                        >
-                            <CartesianGrid
-                                strokeDasharray="3 3"
-                                vertical={false}
-                                stroke={isDark ? '#334155' : '#e2e8f0'}
-                            />
-
-                            <XAxis
-                                dataKey="label"
-                                axisLine={false}
-                                tickLine={false}
-                                tick={{
-                                    fill: isDark ? '#94a3b8' : '#64748b',
-                                    fontSize: 12,
+                    </div>
+                    <div className="mt-8 h-64 w-full">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <BarChart
+                                data={revenueData[period]}
+                                margin={{
+                                    top: 10,
+                                    right: 10,
+                                    left: -15,
+                                    bottom: 0,
                                 }}
-                                dy={10}
-                            />
+                            >
+                                <CartesianGrid
+                                    strokeDasharray="3 3"
+                                    vertical={false}
+                                    stroke={isDark ? '#334155' : '#e2e8f0'}
+                                />
 
-                            <YAxis
-                                axisLine={false}
-                                tickLine={false}
-                                tick={{
-                                    fill: isDark ? '#94a3b8' : '#64748b',
-                                    fontSize: 12,
-                                }}
-                                tickFormatter={(value: number) =>
-                                    `$${value / 1000}k`
-                                }
-                            />
+                                <XAxis
+                                    dataKey="label"
+                                    axisLine={false}
+                                    tickLine={false}
+                                    tick={{
+                                        fill: isDark ? '#94a3b8' : '#64748b',
+                                        fontSize: 12,
+                                    }}
+                                    dy={10}
+                                />
 
-                            <Tooltip
-                                cursor={{
-                                    fill: isDark ? '#1e293b' : '#f1f5f9',
-                                }}
-                                contentStyle={{
-                                    backgroundColor: isDark ? '#0f172a' : '#ffffff',
-                                    border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
-                                    borderRadius: '10px',
-                                    color: isDark ? '#f1f5f9' : '#0f172a',
-                                }}
-                                formatter={(value) => [
-                                    `$${Number(value).toLocaleString('en-US')}`,
-                                    'Revenue',
-                                ]}
-                            />
+                                <YAxis
+                                    axisLine={false}
+                                    tickLine={false}
+                                    tick={{
+                                        fill: isDark ? '#94a3b8' : '#64748b',
+                                        fontSize: 12,
+                                    }}
+                                    tickFormatter={(value: number) => `$${value / 1000}k`}
+                                />
 
-                            <Bar
-                                dataKey="revenue"
-                                name="Revenue"
-                                fill="#3b82f6"
-                                radius={[6, 6, 0, 0]}
-                                maxBarSize={42}
-                                isAnimationActive={true}
-                                animationDuration={700}
-                            />
-                        </BarChart>
-                    </ResponsiveContainer>
-                </div>
+                                <Tooltip
+                                    cursor={{
+                                        fill: isDark ? '#1e293b' : '#f1f5f9',
+                                    }}
+                                    contentStyle={{
+                                        backgroundColor: isDark ? '#0f172a' : '#ffffff',
+                                        border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
+                                        borderRadius: '10px',
+                                        color: isDark ? '#f1f5f9' : '#0f172a',
+                                    }}
+                                    formatter={(value) => [`$${Number(value).toLocaleString('en-US')}`, 'Revenue']}
+                                />
+
+                                <Bar
+                                    dataKey="revenue"
+                                    name="Revenue"
+                                    fill="#3b82f6"
+                                    radius={[6, 6, 0, 0]}
+                                    maxBarSize={42}
+                                    isAnimationActive={true}
+                                    animationDuration={700}
+                                />
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </div>
                 </div>
 
                 {/* Quick Overview */}
                 <div className="rounded-xl border border-slate-300 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
-                    <h3 className="font-semibold text-slate-900 dark:text-white">
-                        Quick Overview
-                    </h3>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        Application performance
-                    </p>
+                    <h3 className="font-semibold text-slate-900 dark:text-white">Quick Overview</h3>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Application performance</p>
 
                     <div className="mt-8 space-y-6">
                         {overview.map((item) => (
                             <div key={item.label}>
                                 <div className="mb-2 flex justify-between text-sm">
-                                    <span className="text-slate-600 dark:text-slate-400">
-                                        {item.label}
-                                    </span>
+                                    <span className="text-slate-600 dark:text-slate-400">{item.label}</span>
                                     <span className="font-semibold text-slate-900 dark:text-slate-200">
                                         {item.value}%
                                     </span>
@@ -405,12 +369,8 @@ export default function Dashboard() {
             <section className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 p-5 dark:border-slate-800">
                     <div>
-                        <h3 className="font-semibold text-slate-900 dark:text-white">
-                            Recent Activity
-                        </h3>
-                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                            Latest user activities
-                        </p>
+                        <h3 className="font-semibold text-slate-900 dark:text-white">Recent Activity</h3>
+                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Latest user activities</p>
                     </div>
 
                     <button
@@ -441,18 +401,13 @@ export default function Dashboard() {
                                     settings: Settings,
                                 };
 
-                                const ActivityIcon =
-                                    activityIcons[
-                                        activity.type as keyof typeof activityIcons
-                                    ];
+                                const ActivityIcon = activityIcons[activity.type as keyof typeof activityIcons];
 
                                 const statusStyles = {
                                     Completed:
                                         'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400',
-                                    Pending:
-                                        'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400',
-                                    Failed:
-                                        'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400',
+                                    Pending: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400',
+                                    Failed: 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400',
                                 };
 
                                 const statusIcons = {
@@ -461,10 +416,7 @@ export default function Dashboard() {
                                     Failed: XCircle,
                                 };
 
-                                const StatusIcon =
-                                    statusIcons[
-                                        activity.status as keyof typeof statusIcons
-                                    ];
+                                const StatusIcon = statusIcons[activity.status as keyof typeof statusIcons];
 
                                 const avatarColors = [
                                     'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400',
@@ -473,8 +425,7 @@ export default function Dashboard() {
                                     'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400',
                                 ];
 
-                                const avatarColor =
-                                    avatarColors[(activity.id - 1) % avatarColors.length];
+                                const avatarColor = avatarColors[(activity.id - 1) % avatarColors.length];
 
                                 return (
                                     <tr
@@ -489,9 +440,7 @@ export default function Dashboard() {
                                                     {activity.initials}
                                                 </div>
 
-                                                <span className="font-medium">
-                                                    {activity.user}
-                                                </span>
+                                                <span className="font-medium">{activity.user}</span>
                                             </div>
                                         </td>
 
