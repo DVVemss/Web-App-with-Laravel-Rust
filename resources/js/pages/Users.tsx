@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Users as UsersIcon, UserCheck, UserX, Search, ChevronLeft, ChevronRight, Plus, X, Pencil } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Users as UsersIcon, UserCheck, UserX, Search, ChevronLeft, ChevronRight, Plus, X, Pencil, Trash2, AlertTriangle, CheckCircle2, } from 'lucide-react';
 
 import DashboardLayout from '../layouts/DashboardLayout';
 
@@ -119,8 +119,29 @@ const avatarColors = [
 export default function Users() {
     const [users, setUsers] = useState<User[]>(initialUsers);
 
+    const [isUsersLoaded, setIsUsersLoaded] = useState(false);
+
+    const [toast, setToast] = useState('');
+    const [toastId, setToastId] = useState(0);
+
+    const showToast = (message: string) => {
+        setToast(message);
+        setToastId((previous) => previous + 1);
+    };
+
+    useEffect(() => {
+        if (!toast) return;
+
+        const timer = setTimeout(() => {
+            setToast('');
+        }, 3000);
+
+        return () => clearTimeout(timer);
+    }, [toast, toastId]);
+
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [editingUser, setEditingUser] = useState<User | null>(null);
+    const [deletingUser, setDeletingUser] = useState<User | null>(null);
 
     const [newUser, setNewUser] = useState({
         name: '',
@@ -135,6 +156,39 @@ export default function Users() {
     const [roleFilter, setRoleFilter] = useState('All');
     const [statusFilter, setStatusFilter] = useState('All');
     const [currentPage, setCurrentPage] = useState(1);
+
+    // Load users from localStorage
+    useEffect(() => {
+        try {
+            const savedUsers = window.localStorage.getItem('dashboard-users');
+
+            if (savedUsers) {
+                const parsedUsers: User[] = JSON.parse(savedUsers);
+
+                if (Array.isArray(parsedUsers)) {
+                    setUsers(parsedUsers);
+                }
+            }
+        } catch (error) {
+            console.error('Failed to load users:', error);
+        } finally {
+            setIsUsersLoaded(true);
+        }
+    }, []);
+
+    // Save users to localStorage
+    useEffect(() => {
+        if (!isUsersLoaded) return;
+
+        try {
+            window.localStorage.setItem(
+                'dashboard-users',
+                JSON.stringify(users),
+            );
+        } catch (error) {
+            console.error('Failed to save users:', error);
+        }
+    }, [users, isUsersLoaded]);
 
     const handleAddUser = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -210,7 +264,38 @@ export default function Users() {
 
         setEditingUser(null);
         setFormError('');
-        setIsAddModalOpen(false);
+        showToast(
+            editingUser
+                ? 'User updated successfully'
+                : 'User created successfully',
+        );
+        setIsAddModalOpen(false); 
+    };
+
+    const handleDeleteUser = () => {
+        if (!deletingUser) return;
+
+        const isVisibleInFilteredUsers = filteredUsers.some(
+            (user) => user.id === deletingUser.id,
+        );
+
+        const remainingFilteredCount =
+            filteredUsers.length - (isVisibleInFilteredUsers ? 1 : 0);
+
+        const remainingTotalPages = Math.ceil(
+            remainingFilteredCount / itemsPerPage,
+        );
+
+        setUsers((previous) =>
+            previous.filter((user) => user.id !== deletingUser.id),
+        );
+
+        if (currentPage > remainingTotalPages) {
+            setCurrentPage(Math.max(1, remainingTotalPages));
+        }
+
+        showToast('User deleted successfully');
+        setDeletingUser(null);
     };
 
     const itemsPerPage = 5;
@@ -265,6 +350,27 @@ export default function Users() {
 
     return (
         <DashboardLayout>
+            {toast && (
+                <div className="fixed right-5 top-5 z-[100] flex items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4 py-3 shadow-lg dark:border-emerald-500/20 dark:bg-slate-900">
+                    <CheckCircle2
+                        size={20}
+                        className="shrink-0 text-emerald-500"
+                    />
+
+                    <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
+                        {toast}
+                    </p>
+
+                    <button
+                        type="button"
+                        onClick={() => setToast('')}
+                        className="ml-2 text-slate-400 transition hover:text-slate-700 dark:hover:text-white"
+                        aria-label="Close notification"
+                    >
+                        <X size={16} />
+                    </button>
+                </div>
+            )}
             <div className="space-y-7">
                 {/* Page Header */}
                 <div className="flex flex-wrap items-center justify-between gap-4">
@@ -456,25 +562,36 @@ export default function Users() {
                                                     {user.status}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 text-right">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => {
-                                                        setEditingUser(user);
-                                                        setNewUser({
-                                                            name: user.name,
-                                                            email: user.email,
-                                                            role: user.role,
-                                                            status: user.status,
-                                                        });
-                                                        setFormError('');
-                                                        setIsAddModalOpen(true);
-                                                    }}
-                                                    className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-                                                >
-                                                    <Pencil size={15} />
-                                                    Edit
-                                                </button>
+                                            <td className="whitespace-nowrap px-6 py-4 text-right">
+                                                <div className="flex items-center justify-end gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setEditingUser(user);
+                                                            setNewUser({
+                                                                name: user.name,
+                                                                email: user.email,
+                                                                role: user.role,
+                                                                status: user.status,
+                                                            });
+                                                            setFormError('');
+                                                            setIsAddModalOpen(true);
+                                                        }}
+                                                        className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                                                    >
+                                                        <Pencil size={15} />
+                                                        Edit
+                                                    </button>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setDeletingUser(user)}
+                                                        className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 dark:border-red-500/20 dark:text-red-400 dark:hover:bg-red-500/10"
+                                                    >
+                                                        <Trash2 size={15} />
+                                                        Delete
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     ))
@@ -724,6 +841,60 @@ export default function Users() {
                     </div>
                 </div>
             )}
+            {/* Delete Confirmation Modal */}
+            {deletingUser && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+                    onClick={() => setDeletingUser(null)}
+                >
+                    <div
+                        role="alertdialog"
+                        aria-modal="true"
+                        aria-labelledby="delete-user-title"
+                        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <div className="flex size-12 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-500/10 dark:text-red-400">
+                            <AlertTriangle size={24} />
+                        </div>
+
+                        <h2
+                            id="delete-user-title"
+                            className="mt-4 text-lg font-bold text-slate-900 dark:text-white"
+                        >
+                            Delete User?
+                        </h2>
+
+                        <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                            Are you sure you want to delete{' '}
+                            <span className="font-semibold text-slate-900 dark:text-white">
+                                {deletingUser.name}
+                            </span>
+                            ? This action cannot be undone.
+                        </p>
+
+                        <div className="mt-6 flex justify-end gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setDeletingUser(null)}
+                                className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={handleDeleteUser}
+                                className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
+                            >
+                                <Trash2 size={16} />
+                                Delete User
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </DashboardLayout>
+
     );
 }
