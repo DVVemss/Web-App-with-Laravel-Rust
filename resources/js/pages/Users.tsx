@@ -1,5 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Users as UsersIcon, UserCheck, UserX, Search, ChevronLeft, ChevronRight, Plus, X, Pencil, Trash2, AlertTriangle, CheckCircle2, } from 'lucide-react';
+import {
+    Users as UsersIcon,
+    UserCheck,
+    UserX,
+    Search,
+    ChevronLeft,
+    ChevronRight,
+    Plus,
+    X,
+    Pencil,
+    Trash2,
+    AlertTriangle,
+    CheckCircle2,
+} from 'lucide-react';
 
 import DashboardLayout from '../layouts/DashboardLayout';
 
@@ -181,10 +194,7 @@ export default function Users() {
         if (!isUsersLoaded) return;
 
         try {
-            window.localStorage.setItem(
-                'dashboard-users',
-                JSON.stringify(users),
-            );
+            window.localStorage.setItem('dashboard-users', JSON.stringify(users));
         } catch (error) {
             console.error('Failed to save users:', error);
         }
@@ -264,31 +274,20 @@ export default function Users() {
 
         setEditingUser(null);
         setFormError('');
-        showToast(
-            editingUser
-                ? 'User updated successfully'
-                : 'User created successfully',
-        );
-        setIsAddModalOpen(false); 
+        showToast(editingUser ? 'User updated successfully' : 'User created successfully');
+        setIsAddModalOpen(false);
     };
 
     const handleDeleteUser = () => {
         if (!deletingUser) return;
 
-        const isVisibleInFilteredUsers = filteredUsers.some(
-            (user) => user.id === deletingUser.id,
-        );
+        const isVisibleInFilteredUsers = filteredUsers.some((user) => user.id === deletingUser.id);
 
-        const remainingFilteredCount =
-            filteredUsers.length - (isVisibleInFilteredUsers ? 1 : 0);
+        const remainingFilteredCount = filteredUsers.length - (isVisibleInFilteredUsers ? 1 : 0);
 
-        const remainingTotalPages = Math.ceil(
-            remainingFilteredCount / itemsPerPage,
-        );
+        const remainingTotalPages = Math.ceil(remainingFilteredCount / itemsPerPage);
 
-        setUsers((previous) =>
-            previous.filter((user) => user.id !== deletingUser.id),
-        );
+        setUsers((previous) => previous.filter((user) => user.id !== deletingUser.id));
 
         if (currentPage > remainingTotalPages) {
             setCurrentPage(Math.max(1, remainingTotalPages));
@@ -352,14 +351,9 @@ export default function Users() {
         <DashboardLayout>
             {toast && (
                 <div className="fixed right-5 top-5 z-[100] flex items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4 py-3 shadow-lg dark:border-emerald-500/20 dark:bg-slate-900">
-                    <CheckCircle2
-                        size={20}
-                        className="shrink-0 text-emerald-500"
-                    />
+                    <CheckCircle2 size={20} className="shrink-0 text-emerald-500" />
 
-                    <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
-                        {toast}
-                    </p>
+                    <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{toast}</p>
 
                     <button
                         type="button"
@@ -858,19 +852,14 @@ export default function Users() {
                             <AlertTriangle size={24} />
                         </div>
 
-                        <h2
-                            id="delete-user-title"
-                            className="mt-4 text-lg font-bold text-slate-900 dark:text-white"
-                        >
+                        <h2 id="delete-user-title" className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
                             Delete User?
                         </h2>
 
                         <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                             Are you sure you want to delete{' '}
-                            <span className="font-semibold text-slate-900 dark:text-white">
-                                {deletingUser.name}
-                            </span>
-                            ? This action cannot be undone.
+                            <span className="font-semibold text-slate-900 dark:text-white">{deletingUser.name}</span>?
+                            This action cannot be undone.
                         </p>
 
                         <div className="mt-6 flex justify-end gap-3">
@@ -895,6 +884,5 @@ export default function Users() {
                 </div>
             )}
         </DashboardLayout>
-
     );
 }
